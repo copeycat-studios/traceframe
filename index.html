@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TraceFrame • Playground</title>
+<style>body{background:#fff2ea;color:#38112c;font:18px/1.5 system-ui;margin:6vh auto;width:min(90%,900px)}img{width:100%;border-radius:22px}button,input{font:inherit;padding:12px 20px;border:1px solid #401631;border-radius:14px;margin:4px}button{background:#401631;color:white;cursor:pointer}kbd{background:#ffdcc6;padding:4px 8px;border-radius:6px}</style>
+<img src="banner.png" alt="TraceFrame by CopeyCat Studio">
+<h1>Try the overlay</h1><p>Click anywhere or press <kbd>Alt + J</kbd> outside the input. The field below hides both effects.</p>
+<button id="toggle">Pause overlay</button><input placeholder="Private field" aria-label="Private field">
+<script src="traceframe.js"></script><script>
+let stop = TraceFrame()
+const button = document.querySelector('button')
+button.onclick = () => {
+  if (stop) {stop(); stop = null} else stop = TraceFrame()
+  button.textContent = stop ? 'Pause overlay' : 'Resume overlay'
+}
+</script></html>
